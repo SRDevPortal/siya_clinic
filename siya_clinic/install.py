@@ -4,6 +4,7 @@ import logging
 
 from .setup.runner import setup_all
 from .setup.utils import MODULE_DEF_NAME, APP_PY_MODULE, ensure_module_def
+from privacy_shield.install import sync_fields as sync_privacy_fields
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +40,7 @@ def after_install():
 
         # Run full setup
         setup_all()
+        sync_privacy_fields()
 
         _clear_cache()
         frappe.db.commit()
@@ -63,6 +65,7 @@ def after_migrate():
 
         # Re-run setup safely
         setup_all()
+        sync_privacy_fields()
 
         _clear_cache()
         frappe.db.commit()
